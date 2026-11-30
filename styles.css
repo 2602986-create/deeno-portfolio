@@ -1,5 +1,5 @@
 /* =========================================================================
-   Elias — an editorial author hero, in plain HTML and CSS.
+   Adeena Attaullah — an editorial author hero, in plain HTML and CSS.
    A giant name, a cut-out portrait, a hardcover book carousel, a letter to
    tomorrow that writes itself and an ink splash intro. No JavaScript.
    ========================================================================= */
@@ -545,16 +545,17 @@ svg {
   white-space: nowrap;
 }
 
+/* Each line set to run the width: ADEENA nearly edge to edge, ATTAULLAH exactly */
 .ea-name-first {
   color: var(--accent);
-  font-size: 27.4cqw;
+  font-size: 22cqw;
   margin-left: -0.039em;
 }
 
 .ea-name-last {
   align-self: flex-end;
   color: var(--ink);
-  font-size: 22.3cqw;
+  font-size: 15.9cqw;
   margin-right: -0.05em;
 }
 
@@ -1236,20 +1237,21 @@ svg {
 
   .ea-stage {
     position: relative;
-    min-height: calc(var(--ea-w) * 621 / 1600 + 40px);
+    min-height: calc(var(--ea-w) * 700 / 1600 + 40px);
     padding: 0;
   }
 
   .ea-canvas {
-    --ea-u: max(min(100cqw / 1280, (100cqh - 40px) / 621), 100cqw / 1600);
-    --ea-slack: max(0px, 100cqh - 685 * var(--ea-u));
+    --ea-u: max(min(100cqw / 1280, (100cqh - 40px) / 700), 100cqw / 1600);
+    --ea-slack: max(0px, 100cqh - 760 * var(--ea-u));
     --ea-head: calc(55 * var(--ea-u));
     --ea-portrait-max: max(738 * var(--ea-u), 640px);
     --ea-portrait-left: max(100cqw - 1070 * var(--ea-u), 221px);
     --ea-top: max(10 * var(--ea-u) + var(--ea-slack) * 0.15, 100cqh - var(--ea-portrait-max) - var(--ea-head));
     --ea-portrait-h: min(100cqh - var(--ea-top) - var(--ea-head), var(--ea-portrait-max));
-    --ea-last-top: calc(var(--ea-top) + 242 * var(--ea-u));
-    --ea-last-base: calc(var(--ea-top) + 406 * var(--ea-u));
+    /* Both lines at 204 units: cap height 148, with a 22 unit gap between them */
+    --ea-last-top: calc(var(--ea-top) + 170 * var(--ea-u));
+    --ea-last-base: calc(var(--ea-top) + 318 * var(--ea-u));
     position: absolute;
     inset: 0;
     display: block;
@@ -1293,13 +1295,13 @@ svg {
   .ea-name-first {
     top: calc(var(--ea-top) - 0.136em);
     left: -0.039em;
-    font-size: calc(302 * var(--ea-u));
+    font-size: calc(204 * var(--ea-u));
   }
 
   .ea-name-last {
     top: calc(var(--ea-last-top) - 0.136em);
     right: -0.05em;
-    font-size: calc(225 * var(--ea-u));
+    font-size: calc(204 * var(--ea-u));
   }
 
   .ea-figure::after {
@@ -1327,7 +1329,7 @@ svg {
     padding: calc(14 * var(--ea-u)) calc(18 * var(--ea-u)) 0
       max(
         120 * var(--ea-u),
-        var(--ea-portrait-left) + var(--ea-portrait-h) * 1072 / 1336 - 620 * var(--ea-u) + 14px + 24 * var(--ea-u)
+        var(--ea-portrait-left) + var(--ea-portrait-h) * 555 / 911 - 620 * var(--ea-u) + 14px + 24 * var(--ea-u)
       );
   }
 
@@ -1366,7 +1368,7 @@ svg {
   .ea-intro {
     position: absolute;
     z-index: 3;
-    top: calc(var(--ea-last-top) + 44 * var(--ea-u));
+    top: calc(var(--ea-last-base) + 34 * var(--ea-u));
     left: 0;
     width: calc(250 * var(--ea-u));
   }
@@ -1404,8 +1406,9 @@ svg {
     width: calc(344 * var(--ea-u));
   }
 
+  /* The card sits beside ADEENA and its caption ends just above ATTAULLAH */
   .ea-book-frame {
-    height: calc(200 * var(--ea-u));
+    height: calc(122 * var(--ea-u));
     aspect-ratio: auto;
     border-radius: calc(12 * var(--ea-u));
   }
@@ -1426,7 +1429,7 @@ svg {
   .ea-socials {
     position: absolute;
     z-index: 3;
-    top: max(var(--ea-last-top) + 44 * var(--ea-u) + max(305 * var(--ea-u), 280px), 100% - 78 * var(--ea-u) - 40px);
+    top: max(var(--ea-last-base) + 34 * var(--ea-u) + max(305 * var(--ea-u), 280px), 100% - 78 * var(--ea-u) - 40px);
     left: 0;
     gap: 8px;
     font-size: max(13px, 13 * var(--ea-u));
