@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elias Monroe — Author</title>
+  <meta name="description" content="Elias Monroe writes about human behavior, modern work, and the ideas that shape a better, more intentional life.">
+  <meta name="theme-color" content="#f6f4f0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..600&family=IBM+Plex+Mono&family=Inter:wght@900&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/portrait.webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="top" class="ea-hero" aria-label="Elias Monroe">
+
+    <!-- The ink filter for the splash outlines: keeps only a 2px band inside each letter -->
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <filter id="ea-ink-outline">
+        <feMorphology in="SourceAlpha" operator="erode" radius="2" result="inside" />
+        <feComposite in="SourceGraphic" in2="inside" operator="out" />
+      </filter>
+    </svg>
+
+    <!-- Splash: the name traced in outline, flooded with light, then opened onto the hero -->
+    <div class="ea-splash" aria-hidden="true">
+      <div class="ea-wrap ea-splash-bar">
+        <p class="ea-splash-roles"><span>Author</span><span class="accent">/</span><span>Thinker</span><span class="accent">/</span><span>Researcher</span></p>
+      </div>
+      <div class="ea-splash-center">
+        <svg viewBox="0 23 1000 414" class="ea-splash-name">
+          <defs>
+            <clipPath id="ea-splash-wipe">
+              <rect class="ea-splash-pen" x="0" y="0" width="1000" height="440" />
+            </clipPath>
+            <clipPath id="ea-splash-flood">
+              <circle class="ea-splash-light" cx="0" cy="230" r="70" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#ea-splash-wipe)" filter="url(#ea-ink-outline)" text-anchor="middle">
+            <text x="500" y="255" font-size="300" letter-spacing="6" fill="#ff4829">ELIAS</text>
+            <text x="500" y="424" font-size="196" letter-spacing="4" fill="#f6f4f0">MONROE</text>
+          </g>
+          <g clip-path="url(#ea-splash-flood)" text-anchor="middle">
+            <text x="500" y="255" font-size="300" letter-spacing="6" fill="#ff4829">ELIAS</text>
+            <text x="500" y="424" font-size="196" letter-spacing="4" fill="#f6f4f0">MONROE</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <header class="ea-wrap">
+      <nav aria-label="Main" class="ea-nav">
+        <a href="#top" class="ea-nav-logo"><span class="rv rv-rise">Elias</span></a>
+
+        <p class="ea-nav-status rv rv-fade" style="--d:.5s">
+          <span aria-hidden="true" class="ea-nav-status-dot"></span>
+          Now writing
+          <span aria-hidden="true" class="accent">·</span>
+          <span class="detail">Book two</span>
+        </p>
+
+        <ul class="ea-nav-left">
+          <li class="rv rv-fade-up" style="--d:.23s"><a href="#top" aria-current="page" class="ea-nav-link"><span class="ea-roll"><span>Home</span><span aria-hidden="true">Home</span></span></a></li>
+          <li class="rv rv-fade-up" style="--d:.15s"><a href="#about" class="ea-nav-link"><span class="ea-roll"><span>About me</span><span aria-hidden="true">About me</span></span></a></li>
+        </ul>
+
+        <ul class="ea-nav-right">
+          <li class="rv rv-fade-up" style="--d:.15s"><a href="#books" class="ea-nav-link"><span class="ea-roll"><span>Books</span><span aria-hidden="true">Books</span></span></a></li>
+          <li class="rv rv-fade-up" style="--d:.23s"><a href="#journal" class="ea-nav-link"><span class="ea-roll"><span>Journal</span><span aria-hidden="true">Journal</span></span></a></li>
+        </ul>
+
+        <div class="ea-nav-cta rv rv-fade-up" style="--d:.31s">
+          <a href="#contact" class="ea-cta ea-cta-diagonal">
+            <span class="ea-cta-label">Contact</span>
+            <span aria-hidden="true" class="ea-cta-mark">
+              <svg class="ea-cta-arrow ea-cta-arrow-out" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+              <svg class="ea-cta-arrow ea-cta-arrow-in" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <div class="ea-wrap ea-stage">
+      <div class="ea-canvas">
+
+        <div class="ea-figure">
+          <div class="ea-layer ea-layer-name">
+            <h1 class="ea-name">
+              <span class="sr-only">Elias Monroe</span>
+              <!-- ELIAS is set letter by letter from below; MONROE drops in from above, right to left -->
+              <span class="ea-name-first" aria-hidden="true"><span class="ea-mask"><span class="rv rv-rise" style="--d:0.1s">E</span></span><span class="ea-mask"><span class="rv rv-rise" style="--d:0.155s">L</span></span><span class="ea-mask"><span class="rv rv-rise" style="--d:0.21s">I</span></span><span class="ea-mask"><span class="rv rv-rise" style="--d:0.265s">A</span></span><span class="ea-mask"><span class="rv rv-rise" style="--d:0.32s">S</span></span></span>
+              <span class="ea-name-last" aria-hidden="true"><span class="ea-mask"><span class="rv rv-drop" style="--d:0.525s">M</span></span><span class="ea-mask"><span class="rv rv-drop" style="--d:0.47s">O</span></span><span class="ea-mask"><span class="rv rv-drop" style="--d:0.415s">N</span></span><span class="ea-mask"><span class="rv rv-drop" style="--d:0.36s">R</span></span><span class="ea-mask"><span class="rv rv-drop" style="--d:0.305s">O</span></span><span class="ea-mask"><span class="rv rv-drop" style="--d:0.25s">E</span></span></span>
+            </h1>
+          </div>
+
+          <div class="ea-layer ea-layer-portrait">
+            <img class="ea-portrait rv rv-portrait" style="--d:.4s" src="assets/portrait.webp" width="880" height="1097" fetchpriority="high" decoding="async" alt="Elias Monroe, in a dark coat and round glasses, looking up and away">
+          </div>
+        </div>
+
+        <div class="ea-intro">
+          <p class="ea-intro-roles rv rv-write" style="--d:.8s"><span>Author</span><span aria-hidden="true" class="accent">/</span><span>Thinker</span><span aria-hidden="true" class="accent">/</span><span>Researcher</span></p>
+          <p class="ea-intro-headline">
+            <span class="rv rv-write" style="--d:.9s">Stories and ideas</span>
+            <span class="rv rv-write" style="--d:.99s">for a more thoughtful</span>
+            <span class="rv rv-write" style="--d:1.08s">tomorrow.</span>
+          </p>
+          <hr class="ea-intro-rule rv rv-rule" style="--d:1.25s">
+          <p class="ea-intro-description rv rv-fade-up" style="--d:1.35s">I write about human behavior, modern work, and the ideas that shape a better, more intentional life.</p>
+        </div>
+
+        <section class="ea-pad rv rv-wipe-left" style="--d:.7s" aria-label="A letter to tomorrow">
+          <p class="sr-only">Dear tomorrow, I will put my phone in the drawer and finish one thing I care about.</p>
+          <div class="ea-pad-inner" aria-hidden="true">
+            <div class="ea-pad-stack">
+              <div class="ea-letter" style="--g:calc(var(--s) + 1.2s)">
+                <div class="ea-letter-sheet">
+                  <p class="ea-letter-eyebrow">A letter to tomorrow</p>
+                  <span class="ea-letter-stamp">Seal &amp; send</span>
+                  <p class="ea-letter-greeting">Dear tomorrow,</p>
+                  <p class="ea-letter-field"><span style="--t:0.7s">I</span><span style="--t:0.785s"> </span><span style="--t:0.87s">w</span><span style="--t:0.955s">i</span><span style="--t:1.04s">l</span><span style="--t:1.125s">l</span><span style="--t:1.21s"> </span><span style="--t:1.295s">p</span><span style="--t:1.38s">u</span><span style="--t:1.465s">t</span><span style="--t:1.55s"> </span><span style="--t:1.635s">m</span><span style="--t:1.72s">y</span><span style="--t:1.805s"> </span><span style="--t:1.89s">p</span><span style="--t:1.975s">h</span><span style="--t:2.06s">o</span><span style="--t:2.145s">n</span><span style="--t:2.23s">e</span><span style="--t:2.315s"> </span><span style="--t:2.4s">i</span><span style="--t:2.485s">n</span><span style="--t:2.57s"> </span><span style="--t:2.655s">t</span><span style="--t:2.74s">h</span><span style="--t:2.825s">e</span><span style="--t:2.91s"> </span><span style="--t:2.995s">d</span><span style="--t:3.08s">r</span><span style="--t:3.165s">a</span><span style="--t:3.25s">w</span><span style="--t:3.335s">e</span><span style="--t:3.42s">r</span><span style="--t:3.505s"> </span><span style="--t:3.59s">a</span><span style="--t:3.675s">n</span><span style="--t:3.76s">d</span><span style="--t:3.845s"> </span><span style="--t:3.93s">f</span><span style="--t:4.015s">i</span><span style="--t:4.1s">n</span><span style="--t:4.185s">i</span><span style="--t:4.27s">s</span><span style="--t:4.355s">h</span><span style="--t:4.44s"> </span><span style="--t:4.525s">o</span><span style="--t:4.61s">n</span><span style="--t:4.695s">e</span><span style="--t:4.78s"> </span><span style="--t:4.865s">t</span><span style="--t:4.95s">h</span><span style="--t:5.035s">i</span><span style="--t:5.12s">n</span><span style="--t:5.205s">g</span><span style="--t:5.29s"> </span><span style="--t:5.375s">I</span><span style="--t:5.46s"> </span><span style="--t:5.545s">c</span><span style="--t:5.63s">a</span><span style="--t:5.715s">r</span><span style="--t:5.8s">e</span><span style="--t:5.885s"> </span><span style="--t:5.97s">a</span><span style="--t:6.055s">b</span><span style="--t:6.14s">o</span><span style="--t:6.225s">u</span><span style="--t:6.31s">t</span><span style="--t:6.395s">.</span></p>
+                  <p class="ea-letter-meta">Letter 01 / 04</p>
+                </div>
+                <div class="ea-letter-envelope-view">
+                  <p class="ea-letter-eyebrow">Sealed for tomorrow</p>
+                  <span class="ea-envelope">
+                    <span class="ea-envelope-letter"></span>
+                    <span class="ea-envelope-side ea-envelope-left"></span>
+                    <span class="ea-envelope-side ea-envelope-right"></span>
+                    <span class="ea-envelope-bottom"></span>
+                    <span class="ea-envelope-flap"><span class="ea-envelope-flap-shape"></span></span>
+                    <span class="ea-wax-seal">E</span>
+                    <span class="ea-postmark"><span>Tomorrow</span><span class="ea-postmark-date">No. 01</span></span>
+                  </span>
+                </div>
+              </div>
+              <div class="ea-letter" style="--g:calc(var(--s) + 16.2s)">
+                <div class="ea-letter-sheet">
+                  <p class="ea-letter-eyebrow">A letter to tomorrow</p>
+                  <span class="ea-letter-stamp">Seal &amp; send</span>
+                  <p class="ea-letter-greeting">Dear tomorrow,</p>
+                  <p class="ea-letter-field"><span style="--t:0.7s">I</span><span style="--t:0.785s"> </span><span style="--t:0.87s">w</span><span style="--t:0.955s">i</span><span style="--t:1.04s">l</span><span style="--t:1.125s">l</span><span style="--t:1.21s"> </span><span style="--t:1.295s">t</span><span style="--t:1.38s">a</span><span style="--t:1.465s">k</span><span style="--t:1.55s">e</span><span style="--t:1.635s"> </span><span style="--t:1.72s">t</span><span style="--t:1.805s">h</span><span style="--t:1.89s">e</span><span style="--t:1.975s"> </span><span style="--t:2.06s">l</span><span style="--t:2.145s">o</span><span style="--t:2.23s">n</span><span style="--t:2.315s">g</span><span style="--t:2.4s"> </span><span style="--t:2.485s">w</span><span style="--t:2.57s">a</span><span style="--t:2.655s">l</span><span style="--t:2.74s">k</span><span style="--t:2.825s"> </span><span style="--t:2.91s">h</span><span style="--t:2.995s">o</span><span style="--t:3.08s">m</span><span style="--t:3.165s">e</span><span style="--t:3.25s"> </span><span style="--t:3.335s">a</span><span style="--t:3.42s">n</span><span style="--t:3.505s">d</span><span style="--t:3.59s"> </span><span style="--t:3.675s">l</span><span style="--t:3.76s">i</span><span style="--t:3.845s">s</span><span style="--t:3.93s">t</span><span style="--t:4.015s">e</span><span style="--t:4.1s">n</span><span style="--t:4.185s"> </span><span style="--t:4.27s">m</span><span style="--t:4.355s">o</span><span style="--t:4.44s">r</span><span style="--t:4.525s">e</span><span style="--t:4.61s"> </span><span style="--t:4.695s">t</span><span style="--t:4.78s">h</span><span style="--t:4.865s">a</span><span style="--t:4.95s">n</span><span style="--t:5.035s"> </span><span style="--t:5.12s">I</span><span style="--t:5.205s"> </span><span style="--t:5.29s">s</span><span style="--t:5.375s">p</span><span style="--t:5.46s">e</span><span style="--t:5.545s">a</span><span style="--t:5.63s">k</span><span style="--t:5.715s">.</span></p>
+                  <p class="ea-letter-meta">Letter 02 / 04</p>
+                </div>
+                <div class="ea-letter-envelope-view">
+                  <p class="ea-letter-eyebrow">Sealed for tomorrow</p>
+                  <span class="ea-envelope">
+                    <span class="ea-envelope-letter"></span>
+                    <span class="ea-envelope-side ea-envelope-left"></span>
+                    <span class="ea-envelope-side ea-envelope-right"></span>
+                    <span class="ea-envelope-bottom"></span>
+                    <span class="ea-envelope-flap"><span class="ea-envelope-flap-shape"></span></span>
+                    <span class="ea-wax-seal">E</span>
+                    <span class="ea-postmark"><span>Tomorrow</span><span class="ea-postmark-date">No. 02</span></span>
+                  </span>
+                </div>
+              </div>
+              <div class="ea-letter" style="--g:calc(var(--s) + 31.2s)">
+                <div class="ea-letter-sheet">
+                  <p class="ea-letter-eyebrow">A letter to tomorrow</p>
+                  <span class="ea-letter-stamp">Seal &amp; send</span>
+                  <p class="ea-letter-greeting">Dear tomorrow,</p>
+                  <p class="ea-letter-field"><span style="--t:0.7s">I</span><span style="--t:0.785s"> </span><span style="--t:0.87s">w</span><span style="--t:0.955s">i</span><span style="--t:1.04s">l</span><span style="--t:1.125s">l</span><span style="--t:1.21s"> </span><span style="--t:1.295s">w</span><span style="--t:1.38s">r</span><span style="--t:1.465s">i</span><span style="--t:1.55s">t</span><span style="--t:1.635s">e</span><span style="--t:1.72s"> </span><span style="--t:1.805s">o</span><span style="--t:1.89s">n</span><span style="--t:1.975s">e</span><span style="--t:2.06s"> </span><span style="--t:2.145s">h</span><span style="--t:2.23s">o</span><span style="--t:2.315s">n</span><span style="--t:2.4s">e</span><span style="--t:2.485s">s</span><span style="--t:2.57s">t</span><span style="--t:2.655s"> </span><span style="--t:2.74s">p</span><span style="--t:2.825s">a</span><span style="--t:2.91s">g</span><span style="--t:2.995s">e</span><span style="--t:3.08s"> </span><span style="--t:3.165s">b</span><span style="--t:3.25s">e</span><span style="--t:3.335s">f</span><span style="--t:3.42s">o</span><span style="--t:3.505s">r</span><span style="--t:3.59s">e</span><span style="--t:3.675s"> </span><span style="--t:3.76s">I</span><span style="--t:3.845s"> </span><span style="--t:3.93s">o</span><span style="--t:4.015s">p</span><span style="--t:4.1s">e</span><span style="--t:4.185s">n</span><span style="--t:4.27s"> </span><span style="--t:4.355s">m</span><span style="--t:4.44s">y</span><span style="--t:4.525s"> </span><span style="--t:4.61s">i</span><span style="--t:4.695s">n</span><span style="--t:4.78s">b</span><span style="--t:4.865s">o</span><span style="--t:4.95s">x</span><span style="--t:5.035s">.</span></p>
+                  <p class="ea-letter-meta">Letter 03 / 04</p>
+                </div>
+                <div class="ea-letter-envelope-view">
+                  <p class="ea-letter-eyebrow">Sealed for tomorrow</p>
+                  <span class="ea-envelope">
+                    <span class="ea-envelope-letter"></span>
+                    <span class="ea-envelope-side ea-envelope-left"></span>
+                    <span class="ea-envelope-side ea-envelope-right"></span>
+                    <span class="ea-envelope-bottom"></span>
+                    <span class="ea-envelope-flap"><span class="ea-envelope-flap-shape"></span></span>
+                    <span class="ea-wax-seal">E</span>
+                    <span class="ea-postmark"><span>Tomorrow</span><span class="ea-postmark-date">No. 03</span></span>
+                  </span>
+                </div>
+              </div>
+              <div class="ea-letter" style="--g:calc(var(--s) + 46.2s)">
+                <div class="ea-letter-sheet">
+                  <p class="ea-letter-eyebrow">A letter to tomorrow</p>
+                  <span class="ea-letter-stamp">Seal &amp; send</span>
+                  <p class="ea-letter-greeting">Dear tomorrow,</p>
+                  <p class="ea-letter-field"><span style="--t:0.7s">I</span><span style="--t:0.785s"> </span><span style="--t:0.87s">w</span><span style="--t:0.955s">i</span><span style="--t:1.04s">l</span><span style="--t:1.125s">l</span><span style="--t:1.21s"> </span><span style="--t:1.295s">s</span><span style="--t:1.38s">a</span><span style="--t:1.465s">y</span><span style="--t:1.55s"> </span><span style="--t:1.635s">n</span><span style="--t:1.72s">o</span><span style="--t:1.805s"> </span><span style="--t:1.89s">t</span><span style="--t:1.975s">o</span><span style="--t:2.06s"> </span><span style="--t:2.145s">o</span><span style="--t:2.23s">n</span><span style="--t:2.315s">e</span><span style="--t:2.4s"> </span><span style="--t:2.485s">m</span><span style="--t:2.57s">e</span><span style="--t:2.655s">e</span><span style="--t:2.74s">t</span><span style="--t:2.825s">i</span><span style="--t:2.91s">n</span><span style="--t:2.995s">g</span><span style="--t:3.08s"> </span><span style="--t:3.165s">a</span><span style="--t:3.25s">n</span><span style="--t:3.335s">d</span><span style="--t:3.42s"> </span><span style="--t:3.505s">y</span><span style="--t:3.59s">e</span><span style="--t:3.675s">s</span><span style="--t:3.76s"> </span><span style="--t:3.845s">t</span><span style="--t:3.93s">o</span><span style="--t:4.015s"> </span><span style="--t:4.1s">o</span><span style="--t:4.185s">n</span><span style="--t:4.27s">e</span><span style="--t:4.355s"> </span><span style="--t:4.44s">q</span><span style="--t:4.525s">u</span><span style="--t:4.61s">i</span><span style="--t:4.695s">e</span><span style="--t:4.78s">t</span><span style="--t:4.865s"> </span><span style="--t:4.95s">h</span><span style="--t:5.035s">o</span><span style="--t:5.12s">u</span><span style="--t:5.205s">r</span><span style="--t:5.29s">.</span></p>
+                  <p class="ea-letter-meta">Letter 04 / 04</p>
+                </div>
+                <div class="ea-letter-envelope-view">
+                  <p class="ea-letter-eyebrow">Sealed for tomorrow</p>
+                  <span class="ea-envelope">
+                    <span class="ea-envelope-letter"></span>
+                    <span class="ea-envelope-side ea-envelope-left"></span>
+                    <span class="ea-envelope-side ea-envelope-right"></span>
+                    <span class="ea-envelope-bottom"></span>
+                    <span class="ea-envelope-flap"><span class="ea-envelope-flap-shape"></span></span>
+                    <span class="ea-wax-seal">E</span>
+                    <span class="ea-postmark"><span>Tomorrow</span><span class="ea-postmark-date">No. 04</span></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <figure class="ea-book" id="books">
+          <input type="checkbox" id="ea-book-toggle" class="ea-book-toggle" aria-label="Open the book to its first page">
+          <label for="ea-book-toggle" class="ea-book-frame rv rv-wipe-down" style="--d:.6s">
+            <span aria-hidden="true" class="ea-book-stage">
+              <span class="ea-book-shadow"></span>
+              <span class="ea-book-lift rv rv-lift" style="--d:.95s">
+                <span class="ea-book-slot" style="--i:0">
+                  <span class="ea-book-3d" style="--ea-cover:#f8dccb;--ea-cover-type:#171412;--ea-spine:#ff9f80">
+                    <span class="ea-book-back"></span>
+                    <span class="ea-book-edge"></span>
+                    <span class="ea-book-spine"><span>A More Intentional Life</span></span>
+                    <span class="ea-book-page"><span class="ea-book-page-text">The quiet hours are where we decide who we become. Not in the meetings we fill, but in the unclaimed minutes between them, when no one is asking anything of us at all.</span><span class="ea-book-folio">1</span></span>
+                    <span class="ea-book-hinge">
+                      <span class="ea-book-cover">
+                        <span class="ea-book-cover-front">
+                          <svg class="ea-book-art" viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice"><rect width="100" height="139" fill="#f8dccb" /><circle cx="50" cy="96" r="38" fill="#fbe7da" /><path d="M20 96a30 30 0 0 1 60 0Z" fill="#ff9f80" /><rect y="96" width="100" height="43" fill="#f3c7ae" /><rect x="14" y="104" width="72" height="2.4" rx="1.2" fill="#eab295" /><rect x="24" y="112" width="52" height="2.4" rx="1.2" fill="#eab295" /><rect x="34" y="120" width="32" height="2.4" rx="1.2" fill="#eab295" /></svg>
+                          <span class="ea-book-title"><span>A more</span><span>inten-</span><span>tional</span><span>life</span></span>
+                          <span class="ea-book-byline">Elias Monroe</span>
+                        </span>
+                        <span class="ea-book-cover-inside">
+                          <span class="ea-book-page-chapter">Chapter one</span>
+                          <span class="ea-book-inside-title">The quiet hours</span>
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <span class="ea-book-slot" style="--i:1">
+                  <span class="ea-book-3d" style="--ea-cover:#d3e3d2;--ea-cover-type:#171412;--ea-spine:#8fb59a">
+                    <span class="ea-book-back"></span>
+                    <span class="ea-book-edge"></span>
+                    <span class="ea-book-spine"><span>Deep Work, Light Life</span></span>
+                    <span class="ea-book-page"><span class="ea-book-page-text">Most of what fills a working day is motion, not progress. The work that matters rarely shouts; it waits for a quiet hour and a single, unbroken thought.</span><span class="ea-book-folio">1</span></span>
+                    <span class="ea-book-hinge">
+                      <span class="ea-book-cover">
+                        <span class="ea-book-cover-front">
+                          <svg class="ea-book-art" viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice"><rect width="100" height="139" fill="#d3e3d2" /><circle cx="70" cy="86" r="30" fill="#e6efdf" /><circle cx="70" cy="86" r="14" fill="#f6efd9" /><rect x="12" y="112" width="56" height="10" rx="1.5" fill="#8fb59a" /><rect x="18" y="102" width="46" height="10" rx="1.5" fill="#a9c8b1" /><rect x="14" y="92" width="40" height="10" rx="1.5" fill="#f2e9d6" /><rect x="0" y="122" width="100" height="17" fill="#bcd4bd" /></svg>
+                          <span class="ea-book-title"><span>Deep</span><span>work,</span><span>light</span><span>life</span></span>
+                          <span class="ea-book-byline">Elias Monroe</span>
+                        </span>
+                        <span class="ea-book-cover-inside">
+                          <span class="ea-book-page-chapter">Chapter one</span>
+                          <span class="ea-book-inside-title">Busy is not useful</span>
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <span class="ea-book-slot" style="--i:2">
+                  <span class="ea-book-3d" style="--ea-cover:#e2daf0;--ea-cover-type:#171412;--ea-spine:#b4a6d8">
+                    <span class="ea-book-back"></span>
+                    <span class="ea-book-edge"></span>
+                    <span class="ea-book-spine"><span>Notes on Being Here</span></span>
+                    <span class="ea-book-page"><span class="ea-book-page-text">Attention is the rarest form of generosity. To give it, we have to put something down first: the phone, the plan, the small need to be somewhere else.</span><span class="ea-book-folio">1</span></span>
+                    <span class="ea-book-hinge">
+                      <span class="ea-book-cover">
+                        <span class="ea-book-cover-front">
+                          <svg class="ea-book-art" viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice"><rect width="100" height="139" fill="#e2daf0" /><circle cx="84" cy="30" r="7" fill="#f6f1fb" /><path d="M92 139c-10-14-34-14-30-28s24-12 14-26-46-6-50-18" fill="none" stroke="#b4a6d8" stroke-width="8" stroke-linecap="round" /><g fill="#f6f1fb"><circle cx="79" cy="128" r="1.6" /><circle cx="65" cy="116" r="1.6" /><circle cx="73" cy="100" r="1.6" /><circle cx="60" cy="88" r="1.6" /><circle cx="42" cy="82" r="1.6" /></g></svg>
+                          <span class="ea-book-title"><span>Notes</span><span>on being</span><span>here</span></span>
+                          <span class="ea-book-byline">Elias Monroe</span>
+                        </span>
+                        <span class="ea-book-cover-inside">
+                          <span class="ea-book-page-chapter">Chapter one</span>
+                          <span class="ea-book-inside-title">The long walk home</span>
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <span class="ea-book-slot" style="--i:3">
+                  <span class="ea-book-3d" style="--ea-cover:#d3e6f1;--ea-cover-type:#171412;--ea-spine:#a3c8de">
+                    <span class="ea-book-back"></span>
+                    <span class="ea-book-edge"></span>
+                    <span class="ea-book-spine"><span>Small Days, Long Life</span></span>
+                    <span class="ea-book-page"><span class="ea-book-page-text">A life is made of ordinary days. Change what one of them holds, one honest page, one slow meal, one call returned, and the years begin to follow.</span><span class="ea-book-folio">1</span></span>
+                    <span class="ea-book-hinge">
+                      <span class="ea-book-cover">
+                        <span class="ea-book-cover-front">
+                          <svg class="ea-book-art" viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice"><rect width="100" height="139" fill="#d3e6f1" /><circle cx="20" cy="84" r="3.4" fill="#a3c8de" /><circle cx="35" cy="84" r="3.4" fill="#a3c8de" /><circle cx="50" cy="84" r="3.4" fill="#a3c8de" /><circle cx="65" cy="84" r="3.4" fill="#a3c8de" /><circle cx="80" cy="84" r="3.4" fill="#a3c8de" /><circle cx="20" cy="95" r="3.4" fill="#a3c8de" /><circle cx="35" cy="95" r="3.4" fill="#a3c8de" /><circle cx="50" cy="95" r="3.4" fill="#a3c8de" /><circle cx="65" cy="95" r="3.4" fill="#a3c8de" /><circle cx="80" cy="95" r="3.4" fill="#a3c8de" /><circle cx="20" cy="106" r="3.4" fill="#a3c8de" /><circle cx="35" cy="106" r="3.4" fill="#a3c8de" /><circle cx="50" cy="106" r="5" fill="#ff9f80" /><circle cx="65" cy="106" r="3.4" fill="#a3c8de" /><circle cx="80" cy="106" r="3.4" fill="#a3c8de" /><circle cx="20" cy="117" r="3.4" fill="#a3c8de" /><circle cx="35" cy="117" r="3.4" fill="#a3c8de" /><circle cx="50" cy="117" r="3.4" fill="#a3c8de" /><circle cx="65" cy="117" r="3.4" fill="#a3c8de" /><circle cx="80" cy="117" r="3.4" fill="#a3c8de" /></svg>
+                          <span class="ea-book-title"><span>Small</span><span>days,</span><span>long</span><span>life</span></span>
+                          <span class="ea-book-byline">Elias Monroe</span>
+                        </span>
+                        <span class="ea-book-cover-inside">
+                          <span class="ea-book-page-chapter">Chapter one</span>
+                          <span class="ea-book-inside-title">One honest page</span>
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+              </span>
+            </span>
+          </label>
+
+          <figcaption class="ea-book-caption">
+            <span class="ea-book-label rv rv-slide-in" style="--d:1.05s">
+              <span style="--i:0">The Latest Book</span>
+              <span style="--i:1">Also by Elias</span>
+              <span style="--i:2">Also by Elias</span>
+              <span style="--i:3">Also by Elias</span>
+            </span>
+            <span class="ea-book-topics rv rv-fade" style="--d:1.2s">
+              <span style="--i:0">Ideas<span aria-hidden="true" class="accent"> / </span>Behavior<span aria-hidden="true" class="accent"> / </span>Life</span>
+              <span style="--i:1">Work<span aria-hidden="true" class="accent"> / </span>Focus<span aria-hidden="true" class="accent"> / </span>Craft</span>
+              <span style="--i:2">Attention<span aria-hidden="true" class="accent"> / </span>Presence<span aria-hidden="true" class="accent"> / </span>Habit</span>
+              <span style="--i:3">Time<span aria-hidden="true" class="accent"> / </span>Habit<span aria-hidden="true" class="accent"> / </span>Meaning</span>
+            </span>
+            <a href="#books" class="ea-book-arrow rv rv-pop" style="--d:1.3s" aria-label="Read about the books">
+              <span class="ea-cta-mark ea-cta-diagonal">
+                <svg aria-hidden="true" class="ea-cta-arrow ea-cta-arrow-out" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+                <svg aria-hidden="true" class="ea-cta-arrow ea-cta-arrow-in" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+              </span>
+            </a>
+          </figcaption>
+        </figure>
+
+        <ul aria-label="Social links" class="ea-socials">
+          <li class="rv rv-fade-up" style="--d:1.15s"><a href="https://www.linkedin.com" target="_blank" rel="noreferrer" class="ea-link">LinkedIn</a></li>
+          <li aria-hidden="true" class="accent rv rv-fade" style="--d:1.22s">/</li>
+          <li class="rv rv-fade-up" style="--d:1.29s"><a href="https://x.com" target="_blank" rel="noreferrer" class="ea-link">Twitter</a></li>
+          <li aria-hidden="true" class="accent rv rv-fade" style="--d:1.36s">/</li>
+          <li class="rv rv-fade-up" style="--d:1.43s"><a href="https://www.instagram.com" target="_blank" rel="noreferrer" class="ea-link">Instagram</a></li>
+        </ul>
+
+      </div>
+    </div>
+  </main>
+</body>
+</html>

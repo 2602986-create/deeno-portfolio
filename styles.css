@@ -1,0 +1,2113 @@
+/* =========================================================================
+   Elias — an editorial author hero, in plain HTML and CSS.
+   A giant name, a cut-out portrait, a hardcover book carousel, a letter to
+   tomorrow that writes itself and an ink splash intro. No JavaScript.
+   ========================================================================= */
+
+:root {
+  --page: #f6f4f0;
+  --accent: #ff4829;
+  --ink: #171412;
+  --muted: #77716e;
+  --paper: #efe9df;
+  --sheet: #fbf9f5;
+
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sweep: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* The moment the splash opens onto the hero; every entrance counts from it */
+  --s: 1.6s;
+}
+
+@property --hole {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+p,
+ul,
+figure,
+hr {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+/* -------------------------------------------------------------------------
+   Frame: one centred container with a 16, 24 then 40px gutter, up to 1440px
+   ------------------------------------------------------------------------- */
+
+.ea-hero {
+  --ea-gutter: 16px;
+  --ea-nav-h: 84px;
+  --ea-w: min(100cqw - 2 * var(--ea-gutter), 1440px);
+  position: relative;
+  container-type: inline-size;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--page);
+}
+
+@media (min-width: 640px) {
+  .ea-hero {
+    --ea-gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ea-hero {
+    --ea-gutter: 40px;
+  }
+}
+
+.ea-wrap {
+  width: var(--ea-w);
+  margin-inline: auto;
+}
+
+/* -------------------------------------------------------------------------
+   Navbar
+   ------------------------------------------------------------------------- */
+
+.ea-nav {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  align-items: center;
+  row-gap: 6px;
+  padding-block: 14px 6px;
+}
+
+.ea-nav-logo {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: block;
+  overflow: hidden;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.ea-nav-logo > span {
+  display: block;
+}
+
+.ea-nav-cta {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  justify-self: end;
+}
+
+.ea-nav-left,
+.ea-nav-right {
+  display: contents;
+  white-space: nowrap;
+}
+
+.ea-nav-left > li,
+.ea-nav-right > li {
+  grid-row: 2;
+}
+
+.ea-nav-status {
+  display: none;
+}
+
+.ea-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: clamp(12px, 3.4vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ea-nav-link[aria-current='page'] {
+  color: var(--accent);
+}
+
+.ea-nav-link[aria-current='page']::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Below 1024px the contact button is its arrow disc alone */
+@media (max-width: 1023px) {
+  .ea-nav-cta .ea-cta {
+    gap: 0;
+    padding: 4px;
+  }
+
+  .ea-nav-cta .ea-cta-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+}
+
+/* Rolling labels: the visible copy slides up as its twin slides into place */
+.ea-roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.ea-roll > span {
+  display: block;
+  transition: transform 0.5s var(--ease);
+}
+
+.ea-roll > span + span {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+}
+
+@media (hover: hover) {
+  .ea-nav-link:hover .ea-roll > span:first-child {
+    transform: translateY(-100%);
+  }
+
+  .ea-nav-link:hover .ea-roll > span + span {
+    transform: translateY(0);
+  }
+}
+
+/* From 640px: one row, the wordmark in the exact centre, links mirrored around it */
+@media (min-width: 640px) {
+  .ea-nav {
+    --ea-nav-u: calc(100cqw / 1280);
+    --ea-nav-gap: clamp(16px, 2.6vw, 28px);
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas: 'left logo right';
+    justify-content: normal;
+    height: var(--ea-nav-h);
+    padding-block: 0;
+  }
+
+  .ea-nav-logo {
+    grid-area: logo;
+    font-size: clamp(26px, 29 * var(--ea-nav-u), 32px);
+  }
+
+  .ea-nav-left,
+  .ea-nav-right {
+    display: flex;
+  }
+
+  .ea-nav-left > li,
+  .ea-nav-right > li {
+    grid-row: auto;
+  }
+
+  .ea-nav-left {
+    grid-area: left;
+    justify-self: end;
+    gap: var(--ea-nav-gap);
+    margin-right: var(--ea-nav-gap);
+  }
+
+  .ea-nav-right {
+    grid-area: right;
+    justify-self: start;
+    gap: var(--ea-nav-gap);
+    margin-left: var(--ea-nav-gap);
+  }
+
+  .ea-nav-cta {
+    grid-area: right;
+  }
+
+  .ea-nav-link {
+    font-size: clamp(13px, 14 * var(--ea-nav-u), 15px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ea-nav {
+    --ea-nav-gap: clamp(36px, 64 * var(--ea-nav-u), 80px);
+  }
+}
+
+/* The status note appears once there is room for it */
+@media (min-width: 1280px) {
+  .ea-nav-status {
+    grid-area: left;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .ea-nav-status .detail {
+    color: var(--ink);
+  }
+
+  .ea-nav-status-dot {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    margin-right: 2px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .ea-nav-status-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: ea-breathe 2.4s var(--ease) infinite;
+  }
+}
+
+@keyframes ea-breathe {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Ink button: an outlined pill with an orange disc. On hover ink floods the
+   pill outward from the disc and the arrow swaps for a fresh one.
+   ------------------------------------------------------------------------- */
+
+.ea-cta {
+  --ea-cta-mark: 34px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 44px;
+  padding-inline: 20px 5px;
+  overflow: hidden;
+  border: 1px solid rgb(23 20 18 / 0.4);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    color 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+
+.ea-cta::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: calc(5px + var(--ea-cta-mark) / 2);
+  width: var(--ea-cta-mark);
+  height: var(--ea-cta-mark);
+  margin: calc(var(--ea-cta-mark) / -2) calc(var(--ea-cta-mark) / -2) 0 0;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: scale(0);
+  transition: transform 0.65s var(--ease);
+}
+
+.ea-cta-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--ea-cta-mark);
+  height: var(--ea-cta-mark);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--page);
+  transition: transform 0.4s var(--ease);
+}
+
+.ea-cta-arrow {
+  position: absolute;
+  width: 44%;
+  height: 44%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s var(--ease);
+}
+
+.ea-cta-arrow-in {
+  transform: translateX(-160%);
+}
+
+.ea-cta-diagonal .ea-cta-arrow-in {
+  transform: translate(-160%, 160%);
+}
+
+@media (hover: hover) {
+  .ea-cta:hover {
+    border-color: var(--ink);
+    color: var(--page);
+  }
+
+  .ea-cta:hover::before {
+    transform: scale(14);
+  }
+
+  .ea-cta:hover .ea-cta-mark {
+    transform: scale(1.06);
+  }
+
+  .ea-cta:hover .ea-cta-arrow-out {
+    transform: translateX(160%);
+  }
+
+  .ea-cta-diagonal:hover .ea-cta-arrow-out,
+  .ea-book:hover .ea-book-arrow .ea-cta-arrow-out {
+    transform: translate(160%, -160%);
+  }
+
+  .ea-cta:hover .ea-cta-arrow-in,
+  .ea-book:hover .ea-book-arrow .ea-cta-arrow-in {
+    transform: translate(0, 0);
+  }
+}
+
+.ea-cta:focus-visible {
+  border-color: var(--ink);
+  color: var(--page);
+}
+
+.ea-cta:focus-visible::before {
+  transform: scale(14);
+}
+
+/* A hairline drawn in from the left and wiped out to the right */
+.ea-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+@media (hover: hover) {
+  .ea-link::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(50% - 0.95em);
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .ea-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Phones and tablets: the name and portrait form one framed figure; the
+   introduction, letter, book and social links follow it.
+   ------------------------------------------------------------------------- */
+
+.ea-stage {
+  padding-block: 12px 40px;
+}
+
+.ea-canvas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'figure'
+    'intro'
+    'pad'
+    'book'
+    'socials';
+  row-gap: 40px;
+}
+
+.ea-figure {
+  grid-area: figure;
+  position: relative;
+  container-type: inline-size;
+}
+
+.ea-layer {
+  display: contents;
+}
+
+.ea-name {
+  --ea-mask-top: 0.015em;
+  --ea-mask-bottom: 0.015em;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.ea-name-first,
+.ea-name-last {
+  display: block;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.ea-name-first {
+  color: var(--accent);
+  font-size: 27.4cqw;
+  margin-left: -0.039em;
+}
+
+.ea-name-last {
+  align-self: flex-end;
+  color: var(--ink);
+  font-size: 22.3cqw;
+  margin-right: -0.05em;
+}
+
+/* Each letter rises inside a mask that hugs the capitals */
+.ea-mask {
+  display: inline-block;
+  clip-path: inset(var(--ea-mask-top) -0.25em var(--ea-mask-bottom) -0.25em);
+}
+
+.ea-mask > span {
+  display: inline-block;
+}
+
+/* The paper the portrait stands on */
+.ea-figure::after {
+  content: '';
+  display: block;
+  width: 64cqw;
+  height: 60cqw;
+  margin: 3cqw 0 0 auto;
+  border-radius: 10px 10px 0 0;
+  background: var(--paper);
+}
+
+.ea-portrait {
+  position: absolute;
+  z-index: 1;
+  top: 9cqw;
+  left: -3cqw;
+  height: calc(100% - 9cqw);
+  width: auto;
+  max-width: none;
+  transform-origin: bottom;
+}
+
+/* Introduction */
+.ea-intro {
+  grid-area: intro;
+}
+
+.ea-intro-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em;
+  margin-bottom: 14px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.ea-intro-headline {
+  margin-bottom: 22px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+}
+
+.ea-intro-headline > span {
+  display: block;
+}
+
+.ea-intro-rule {
+  width: 52px;
+  height: 2px;
+  margin-bottom: 22px;
+  border: 0;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+.ea-intro-description {
+  max-width: 260px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+/* Social links */
+.ea-socials {
+  grid-area: socials;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+/* -------------------------------------------------------------------------
+   The book card: a hardcover carousel. Hover turns the book and lifts its
+   cover; click opens it to the first page.
+   ------------------------------------------------------------------------- */
+
+.ea-book {
+  grid-area: book;
+}
+
+.ea-book-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ea-book-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 324 / 207;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--paper);
+  container-type: size;
+  cursor: pointer;
+}
+
+.ea-book-toggle:focus-visible + .ea-book-frame {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.ea-book-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  text-align: left;
+}
+
+.ea-book-shadow {
+  position: absolute;
+  bottom: 9cqh;
+  width: 46cqh;
+  height: 7cqh;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(23 20 18 / 0.35), transparent);
+  filter: blur(4px);
+  transition: transform 0.9s var(--ease);
+}
+
+.ea-book-lift {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.ea-book-slot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+}
+
+.ea-book-3d {
+  --ea-book-depth: 9cqh;
+  position: relative;
+  display: block;
+  height: 74cqh;
+  aspect-ratio: 0.72;
+  transform-style: preserve-3d;
+  transform: rotateY(-24deg) rotateX(6deg);
+  transition: transform 0.9s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+
+.ea-book-3d > span {
+  position: absolute;
+}
+
+.ea-book-back {
+  display: block;
+  inset: 0;
+  border-radius: 2px 5px 5px 2px;
+  background: color-mix(in srgb, var(--ea-cover, #171412) 78%, black);
+  transform: translateZ(calc(var(--ea-book-depth) / -2));
+}
+
+.ea-book-edge {
+  display: block;
+  top: 2%;
+  right: 0;
+  width: var(--ea-book-depth);
+  height: 96%;
+  background: repeating-linear-gradient(to right, #f3eee6 0 1.5px, #ddd5c8 1.5px 2.5px);
+  transform: translateX(50%) rotateY(90deg);
+}
+
+.ea-book-spine {
+  top: 0;
+  left: 0;
+  width: var(--ea-book-depth);
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--ea-spine, var(--accent));
+  transform: translateX(-50%) rotateY(-90deg);
+}
+
+.ea-book-spine > span {
+  color: var(--ea-cover-type, var(--ink));
+  font-size: 3.4cqh;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(90deg);
+}
+
+.ea-book-page {
+  inset: 2% 3% 2% 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5cqh;
+  padding: 0 10% 0 14%;
+  background: linear-gradient(to right, rgb(23 20 18 / 0.12), transparent 14%), var(--sheet);
+  transform: translateZ(calc(var(--ea-book-depth) / 2 - 2px));
+}
+
+.ea-book-page-text {
+  color: #2a2522;
+  font-size: 3.8cqh;
+  line-height: 1.5;
+}
+
+.ea-book-folio {
+  position: absolute;
+  bottom: 6%;
+  left: 0;
+  right: 0;
+  color: var(--muted);
+  font-size: 3cqh;
+  text-align: center;
+}
+
+.ea-book-hinge {
+  inset: 0;
+  transform: translateZ(calc(var(--ea-book-depth) / 2));
+  transform-style: preserve-3d;
+}
+
+.ea-book-cover {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.3, 1.15, 0.5, 1);
+}
+
+.ea-book-cover-front,
+.ea-book-cover-inside {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ea-book-cover-front {
+  justify-content: space-between;
+  padding: 11% 10% 9%;
+  overflow: hidden;
+  border-radius: 2px 5px 5px 2px;
+  background: var(--ea-cover, var(--ink));
+  color: var(--ea-cover-type, var(--page));
+  box-shadow: inset 3px 0 0 rgb(255 255 255 / 0.25);
+}
+
+.ea-book-cover-inside {
+  justify-content: center;
+  gap: 2.5cqh;
+  padding: 0 12%;
+  border-radius: 5px 2px 2px 5px;
+  background: linear-gradient(to left, rgb(23 20 18 / 0.12), transparent 14%), var(--sheet);
+  transform: rotateY(180deg);
+}
+
+.ea-book-page-chapter {
+  color: var(--accent);
+  font-size: 3cqh;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ea-book-inside-title {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 8cqh;
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.ea-book-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ea-book-title,
+.ea-book-byline {
+  position: relative;
+}
+
+.ea-book-title {
+  font-family: var(--font-display);
+  font-size: 9.6cqh;
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.ea-book-title > span {
+  display: block;
+}
+
+.ea-book-byline {
+  font-size: 2.8cqh;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Hover: the book turns toward the reader and the cover lifts */
+@media (hover: hover) {
+  .ea-book-frame:hover .ea-book-3d {
+    transform: rotateY(-10deg) rotateX(3deg);
+  }
+
+  .ea-book-frame:hover .ea-book-cover {
+    transform: rotateY(-34deg);
+  }
+}
+
+/* Open: the cover swings over and the spread centres in the card */
+.ea-book-toggle:checked + .ea-book-frame .ea-book-3d {
+  transform: translateX(50%) scale(1.2);
+}
+
+.ea-book-toggle:checked + .ea-book-frame .ea-book-cover {
+  transform: rotateY(-180deg);
+}
+
+.ea-book-toggle:checked + .ea-book-frame .ea-book-shadow {
+  transform: scaleX(2.1);
+}
+
+/* Caption: the label and topics swap with each book */
+.ea-book-caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.ea-book-label,
+.ea-book-topics {
+  display: grid;
+  white-space: nowrap;
+}
+
+.ea-book-label {
+  margin-right: auto;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.ea-book-topics {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.ea-book-label > span,
+.ea-book-topics > span {
+  grid-area: 1 / 1;
+}
+
+.ea-book-label > span:not(:first-child),
+.ea-book-topics > span:not(:first-child) {
+  opacity: 0;
+}
+
+.ea-book-arrow {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.ea-book-arrow::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+
+.ea-book-arrow .ea-cta-mark {
+  --ea-cta-mark: clamp(22px, 28 * var(--ea-u, 1px), 28px);
+}
+
+/* -------------------------------------------------------------------------
+   The letter to tomorrow
+   ------------------------------------------------------------------------- */
+
+.ea-pad {
+  grid-area: pad;
+  position: relative;
+}
+
+.ea-pad-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 380px;
+}
+
+.ea-pad-stack {
+  position: relative;
+  display: grid;
+  flex: 1;
+}
+
+.ea-letter {
+  grid-area: 1 / 1;
+  display: grid;
+}
+
+.ea-letter-sheet,
+.ea-letter-envelope-view {
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.ea-letter-sheet {
+  padding: 24px 22px 18px;
+  border-radius: 4px;
+  background: var(--sheet);
+  box-shadow: 0 18px 40px -18px rgb(23 20 18 / 0.45);
+  transform: rotate(-1.4deg);
+}
+
+.ea-letter-eyebrow {
+  padding-right: 64px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.ea-letter-stamp {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  padding-left: 0.16em;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transform: rotate(12deg);
+}
+
+.ea-letter-greeting {
+  margin-top: 20px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+}
+
+.ea-letter-field {
+  flex: 1;
+  min-height: 84px;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.ea-letter-field > span {
+  position: relative;
+}
+
+.ea-letter-meta {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* The sealing view: the label above the envelope, centred */
+.ea-letter-envelope-view {
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  visibility: hidden;
+}
+
+.ea-letter-envelope-view .ea-letter-eyebrow {
+  padding-right: 0;
+}
+
+/* The envelope from the back, with a hinged flap, a wax seal and a postmark */
+.ea-envelope {
+  position: relative;
+  display: block;
+  width: min(100%, 320px);
+  aspect-ratio: 1.62;
+  border-radius: 6px;
+  background: #e6dccb;
+  box-shadow:
+    0 22px 40px -22px rgb(23 20 18 / 0.55),
+    0 2px 6px -2px rgb(23 20 18 / 0.18);
+  container-type: inline-size;
+  perspective: 900px;
+}
+
+.ea-envelope > span {
+  position: absolute;
+}
+
+.ea-envelope-letter {
+  inset: 6% 7% auto;
+  height: 86%;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 9cqw, rgb(23 20 18 / 0.22) 9cqw 9.6cqw) 12% 22% / 62% 40%
+      no-repeat,
+    var(--sheet);
+  box-shadow: 0 2px 6px rgb(23 20 18 / 0.15);
+  transform: translateY(6%);
+}
+
+.ea-envelope-side {
+  inset: 0;
+  border-radius: 6px;
+  background: #ece3d4;
+}
+
+.ea-envelope-left {
+  clip-path: polygon(0 0, 52% 56%, 0 100%);
+}
+
+.ea-envelope-right {
+  clip-path: polygon(100% 0, 48% 56%, 100% 100%);
+}
+
+.ea-envelope-bottom {
+  inset: 0;
+  border-radius: 6px;
+  background: #f4eee4;
+  clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+}
+
+.ea-envelope-flap {
+  inset: 0 0 auto;
+  height: 60%;
+  filter: drop-shadow(0 3px 3px rgb(23 20 18 / 0.18));
+  transform-origin: top center;
+}
+
+.ea-envelope-flap-shape {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(to bottom, #ddd0bb, #e3d7c4);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.ea-wax-seal {
+  top: 60%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 17cqw;
+  aspect-ratio: 1;
+  margin: -8.5cqw 0 0 -8.5cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff7457, var(--accent) 55%, #c9361c);
+  box-shadow:
+    0 3px 6px rgb(23 20 18 / 0.3),
+    inset 0 0 0 0.9cqw rgb(255 255 255 / 0.16);
+  color: rgb(246 244 240 / 0.9);
+  font-family: var(--font-display);
+  font-size: 7.5cqw;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.ea-postmark {
+  right: 7%;
+  bottom: 9%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 23cqw;
+  aspect-ratio: 1;
+  border: 0.5cqw solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 2.6cqw;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.88;
+  transform: rotate(-12deg);
+}
+
+.ea-postmark::before {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border: 0.25cqw solid currentColor;
+  border-radius: 50%;
+}
+
+.ea-postmark::after {
+  content: '';
+  position: absolute;
+  top: 30%;
+  right: 100%;
+  width: 26cqw;
+  height: 40%;
+  background: repeating-linear-gradient(to bottom, currentColor 0 0.4cqw, transparent 0.4cqw 2.2cqw);
+  opacity: 0.7;
+}
+
+.ea-postmark-date {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+/* Tablets: two columns under the figure */
+@media (min-width: 640px) {
+  .ea-canvas {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'figure figure'
+      'intro book'
+      'pad pad'
+      'socials socials';
+    column-gap: 32px;
+  }
+
+  .ea-figure::after {
+    height: 48cqw;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Landscape screens from 1024px: the full composition, measured on a 1280px
+   grid in units of --ea-u so it scales with the container.
+   ------------------------------------------------------------------------- */
+
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .ea-hero {
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  .ea-stage {
+    position: relative;
+    min-height: calc(var(--ea-w) * 621 / 1600 + 40px);
+    padding: 0;
+  }
+
+  .ea-canvas {
+    --ea-u: max(min(100cqw / 1280, (100cqh - 40px) / 621), 100cqw / 1600);
+    --ea-slack: max(0px, 100cqh - 685 * var(--ea-u));
+    --ea-head: calc(55 * var(--ea-u));
+    --ea-portrait-max: max(738 * var(--ea-u), 640px);
+    --ea-portrait-left: max(100cqw - 1070 * var(--ea-u), 221px);
+    --ea-top: max(10 * var(--ea-u) + var(--ea-slack) * 0.15, 100cqh - var(--ea-portrait-max) - var(--ea-head));
+    --ea-portrait-h: min(100cqh - var(--ea-top) - var(--ea-head), var(--ea-portrait-max));
+    --ea-last-top: calc(var(--ea-top) + 242 * var(--ea-u));
+    --ea-last-base: calc(var(--ea-top) + 406 * var(--ea-u));
+    position: absolute;
+    inset: 0;
+    display: block;
+    container-type: size;
+  }
+
+  .ea-figure {
+    display: contents;
+    container-type: normal;
+  }
+
+  .ea-layer {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .ea-layer-name {
+    z-index: 0;
+  }
+
+  .ea-layer-portrait {
+    z-index: 2;
+  }
+
+  .ea-name {
+    --ea-mask-top: 0.115em;
+    --ea-mask-bottom: 0.115em;
+    position: static;
+    display: block;
+    line-height: 1;
+  }
+
+  .ea-name-first,
+  .ea-name-last {
+    position: absolute;
+    margin: 0;
+  }
+
+  .ea-name-first {
+    top: calc(var(--ea-top) - 0.136em);
+    left: -0.039em;
+    font-size: calc(302 * var(--ea-u));
+  }
+
+  .ea-name-last {
+    top: calc(var(--ea-last-top) - 0.136em);
+    right: -0.05em;
+    font-size: calc(225 * var(--ea-u));
+  }
+
+  .ea-figure::after {
+    display: none;
+  }
+
+  .ea-portrait {
+    z-index: 2;
+    top: calc(100% - var(--ea-portrait-h));
+    left: var(--ea-portrait-left);
+    height: var(--ea-portrait-h);
+  }
+
+  .ea-pad {
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--ea-last-base) + 16 * var(--ea-u));
+    left: calc(620 * var(--ea-u));
+    width: calc(100% - 620 * var(--ea-u));
+    height: calc(100% - var(--ea-last-base) - 16 * var(--ea-u));
+  }
+
+  .ea-pad-inner {
+    min-height: 0;
+    padding: calc(14 * var(--ea-u)) calc(18 * var(--ea-u)) 0
+      max(
+        120 * var(--ea-u),
+        var(--ea-portrait-left) + var(--ea-portrait-h) * 1072 / 1336 - 620 * var(--ea-u) + 14px + 24 * var(--ea-u)
+      );
+  }
+
+  .ea-letter-sheet {
+    padding: calc(24 * var(--ea-u)) calc(26 * var(--ea-u)) calc(18 * var(--ea-u));
+    border-radius: 4px 4px 0 0;
+  }
+
+  .ea-letter-eyebrow,
+  .ea-letter-meta {
+    font-size: max(10px, 11 * var(--ea-u));
+  }
+
+  .ea-letter-stamp {
+    top: calc(16 * var(--ea-u));
+    right: calc(18 * var(--ea-u));
+    width: max(64px, 78 * var(--ea-u));
+    height: max(64px, 78 * var(--ea-u));
+    font-size: max(9px, 10.5 * var(--ea-u));
+  }
+
+  .ea-letter-greeting {
+    margin-top: calc(22 * var(--ea-u));
+    font-size: max(14px, 18 * var(--ea-u));
+  }
+
+  .ea-letter-field {
+    min-height: 0;
+    font-size: max(14px, 18 * var(--ea-u));
+  }
+
+  .ea-envelope {
+    width: min(100%, 330 * var(--ea-u));
+  }
+
+  .ea-intro {
+    position: absolute;
+    z-index: 3;
+    top: calc(var(--ea-last-top) + 44 * var(--ea-u));
+    left: 0;
+    width: calc(250 * var(--ea-u));
+  }
+
+  .ea-intro-roles {
+    gap: 0.4em 0.55em;
+    margin-bottom: calc(18 * var(--ea-u));
+    font-size: max(10px, 11 * var(--ea-u));
+    letter-spacing: 0.15em;
+  }
+
+  .ea-intro-headline {
+    margin-bottom: calc(26 * var(--ea-u));
+    font-size: max(19px, 26 * var(--ea-u));
+    line-height: 1.12;
+  }
+
+  .ea-intro-rule {
+    width: calc(52 * var(--ea-u));
+    margin-bottom: calc(26 * var(--ea-u));
+  }
+
+  .ea-intro-description {
+    max-width: calc(240 * var(--ea-u));
+    font-size: max(14px, 15.5 * var(--ea-u));
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .ea-book {
+    position: absolute;
+    z-index: 1;
+    top: var(--ea-top);
+    right: 0;
+    width: calc(344 * var(--ea-u));
+  }
+
+  .ea-book-frame {
+    height: calc(200 * var(--ea-u));
+    aspect-ratio: auto;
+    border-radius: calc(12 * var(--ea-u));
+  }
+
+  .ea-book-caption {
+    gap: calc(10 * var(--ea-u));
+    margin-top: calc(8 * var(--ea-u));
+  }
+
+  .ea-book-label {
+    font-size: max(12px, 14 * var(--ea-u));
+  }
+
+  .ea-book-topics {
+    font-size: max(11px, 12.5 * var(--ea-u));
+  }
+
+  .ea-socials {
+    position: absolute;
+    z-index: 3;
+    top: max(var(--ea-last-top) + 44 * var(--ea-u) + max(305 * var(--ea-u), 280px), 100% - 78 * var(--ea-u) - 40px);
+    left: 0;
+    gap: 8px;
+    font-size: max(13px, 13 * var(--ea-u));
+  }
+}
+
+/* -------------------------------------------------------------------------
+   The ink splash: the name traced in outline on a page of ink, flooded with
+   light, then opened from the centre onto the hero.
+   ------------------------------------------------------------------------- */
+
+.ea-splash {
+  display: none;
+}
+
+/* =========================================================================
+   Motion. Everything below only runs when the visitor has not asked for
+   reduced motion; without it the page rests in its final, written state.
+   ========================================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------------- Splash ---------------- */
+
+  .ea-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    background: var(--ink);
+    --ea-hole-mask: radial-gradient(circle var(--hole) at 50% 50%, transparent calc(var(--hole) - 1px), #000 var(--hole));
+    -webkit-mask-image: var(--ea-hole-mask);
+    mask-image: var(--ea-hole-mask);
+    animation:
+      ea-hole 0.85s var(--sweep) var(--s) forwards,
+      ea-gone 0s linear calc(var(--s) + 0.85s) forwards;
+  }
+
+  .ea-splash-bar {
+    display: flex;
+    align-items: center;
+    height: 76px;
+    flex-shrink: 0;
+  }
+
+  .ea-splash-roles {
+    display: flex;
+    gap: 0.6em;
+    color: rgb(246 244 240 / 0.7);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: ea-fade 0.8s ease 0.3s both;
+  }
+
+  .ea-splash-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .ea-splash-name {
+    width: min(88vw, 130svh);
+    max-height: 70%;
+    height: auto;
+    overflow: visible;
+    font-family: var(--font-display);
+    font-weight: 900;
+  }
+
+  .ea-splash-pen {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: ea-pen 0.75s var(--ease) 0.2s both;
+  }
+
+  .ea-splash-light {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ea-light 0.65s var(--sweep) 0.8s both;
+  }
+
+  /* ---------------- Entrance reveals ---------------- */
+
+  .rv {
+    animation-duration: 1s;
+    animation-timing-function: var(--ease);
+    animation-fill-mode: both;
+    animation-delay: calc(var(--s) + var(--d, 0s));
+  }
+
+  .rv-rise {
+    animation-name: ea-rise;
+  }
+
+  .rv-drop {
+    animation-name: ea-drop;
+  }
+
+  .rv-fade {
+    animation-name: ea-fade;
+    animation-duration: 0.8s;
+  }
+
+  .rv-fade-up {
+    animation-name: ea-fade-up;
+    animation-duration: 0.8s;
+  }
+
+  .rv-slide-in {
+    animation-name: ea-slide-in;
+    animation-duration: 0.8s;
+  }
+
+  .rv-write {
+    animation-name: ea-write;
+    animation-duration: 0.9s;
+  }
+
+  .rv-rule {
+    animation-name: ea-rule;
+    animation-duration: 0.9s;
+  }
+
+  .rv-portrait {
+    animation-name: ea-portrait;
+    animation-duration: 1.3s;
+  }
+
+  .rv-wipe-down {
+    animation-name: ea-wipe-down;
+    animation-duration: 1.05s;
+  }
+
+  .rv-wipe-left {
+    animation-name: ea-wipe-left;
+    animation-duration: 1.15s;
+  }
+
+  .rv-lift {
+    animation-name: ea-lift;
+    animation-duration: 1.1s;
+  }
+
+  .rv-pop {
+    animation-name: ea-pop;
+    animation-duration: 0.7s;
+  }
+
+  .ea-nav-logo .rv-rise {
+    animation-duration: 0.9s;
+  }
+
+  /* ---------------- Book carousel ----------------
+     Four books, one every 4s: each glides in from the right while the one
+     before it glides out to the left. Book one is already in place, so it
+     leaves once on its own and then joins the loop after book four. */
+
+  /* --b: the moment book one starts to leave and book two glides in */
+  .ea-book {
+    --b: calc(var(--s) + 4.5s);
+  }
+
+  .ea-book-slot {
+    animation: ea-carousel 16s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    animation-delay: calc(var(--b) + (var(--i) - 1) * 4s);
+    animation-fill-mode: none;
+  }
+
+  .ea-book-slot:not(:first-child) {
+    transform: translateX(100%);
+  }
+
+  .ea-book-slot:first-child {
+    animation:
+      ea-carousel-out 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--b) forwards,
+      ea-carousel 16s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--b) + 12s) infinite;
+  }
+
+  .ea-book-label > span,
+  .ea-book-topics > span {
+    animation: ea-caption 16s var(--ease) infinite;
+    animation-delay: calc(var(--b) + (var(--i) - 1) * 4s);
+    animation-fill-mode: none;
+  }
+
+  .ea-book-label > span:first-child,
+  .ea-book-topics > span:first-child {
+    animation:
+      ea-caption-out 0.3s ease var(--b) forwards,
+      ea-caption 16s var(--ease) calc(var(--b) + 12s) infinite;
+  }
+
+  /* Hold on the current book while it is hovered or open */
+  .ea-book:hover .ea-book-slot,
+  .ea-book:hover .ea-book-label > span,
+  .ea-book:hover .ea-book-topics > span,
+  .ea-book-toggle:checked + .ea-book-frame .ea-book-slot,
+  .ea-book:has(.ea-book-toggle:checked) .ea-book-label > span,
+  .ea-book:has(.ea-book-toggle:checked) .ea-book-topics > span {
+    animation-play-state: paused;
+  }
+
+  /* ---------------- The letter to tomorrow ----------------
+     Four letters on one 60s loop, 15s each: the sheet arrives, the promise is
+     typed, the stamp presses, the letter is sealed and postmarked, then the
+     next sheet arrives. --g is the moment each letter's slot begins. */
+
+  .ea-letter {
+    --cycle: 60s;
+  }
+
+  .ea-letter-sheet,
+  .ea-letter-envelope-view,
+  .ea-letter-stamp,
+  .ea-envelope-letter,
+  .ea-envelope-flap,
+  .ea-wax-seal,
+  .ea-postmark {
+    animation-duration: var(--cycle);
+    animation-delay: var(--g);
+    animation-iteration-count: infinite;
+    animation-timing-function: var(--ease);
+    animation-fill-mode: none;
+  }
+
+  .ea-letter-sheet {
+    visibility: hidden;
+    animation-name: ea-sheet;
+  }
+
+  .ea-letter-envelope-view {
+    animation-name: ea-envelope-view;
+  }
+
+  .ea-letter-stamp {
+    opacity: 0.35;
+    animation-name: ea-stamp;
+  }
+
+  .ea-envelope-letter {
+    animation-name: ea-env-letter;
+  }
+
+  .ea-envelope-flap {
+    animation-name: ea-env-flap;
+  }
+
+  .ea-wax-seal {
+    animation-name: ea-env-seal;
+  }
+
+  .ea-postmark {
+    animation-name: ea-env-postmark;
+  }
+
+  /* Each character appears at its own moment (--t) and leaves with the sheet */
+  .ea-letter-field > span {
+    visibility: hidden;
+    animation: ea-char var(--cycle) step-end infinite;
+    animation-delay: calc(var(--g) + var(--t));
+  }
+
+  /* The caret: an orange block that sits after the newest character */
+  .ea-letter-field > span::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: 0.55em;
+    height: 1.1em;
+    margin: -0.58em 0 0 2px;
+    background: var(--accent);
+    visibility: hidden;
+    animation: ea-caret-step var(--cycle) step-end infinite;
+    animation-delay: calc(var(--g) + var(--t));
+  }
+
+  .ea-letter-field > span:last-child::after {
+    animation:
+      ea-caret-last var(--cycle) step-end infinite calc(var(--g) + var(--t)),
+      ea-blink 1s steps(1) infinite;
+  }
+}
+
+/* ---------------- Keyframes ---------------- */
+
+@keyframes ea-hole {
+  to {
+    --hole: 80vmax;
+  }
+}
+
+@keyframes ea-gone {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@keyframes ea-pen {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes ea-light {
+  from {
+    transform: translateX(-260px) scale(1);
+  }
+
+  to {
+    transform: translateX(500px) scale(10.86);
+  }
+}
+
+@keyframes ea-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes ea-drop {
+  from {
+    transform: translateY(-105%);
+  }
+}
+
+@keyframes ea-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ea-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes ea-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+
+@keyframes ea-write {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+    clip-path: inset(0% 0% 100% 0%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(-20% -5% -35% -5%);
+  }
+}
+
+@keyframes ea-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes ea-portrait {
+  from {
+    clip-path: inset(100% 0% 0% 0%);
+    transform: scale(1.06);
+  }
+
+  to {
+    clip-path: inset(0% 0% 0% 0%);
+    transform: scale(1);
+  }
+}
+
+@keyframes ea-wipe-down {
+  from {
+    clip-path: inset(0% 0% 100% 0%);
+  }
+
+  to {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+@keyframes ea-wipe-left {
+  from {
+    clip-path: inset(0% 0% 0% 100%);
+  }
+
+  to {
+    clip-path: inset(-10% -10% 0% -10%);
+  }
+}
+
+@keyframes ea-lift {
+  from {
+    opacity: 0;
+    transform: translateY(18%);
+  }
+}
+
+@keyframes ea-pop {
+  from {
+    transform: scale(0) rotate(-90deg);
+  }
+}
+
+/* 16s loop: in 0.9s, rest 3.1s, out 0.9s, then hidden until its turn */
+@keyframes ea-carousel {
+  0% {
+    transform: translateX(100%);
+    visibility: visible;
+  }
+
+  5.625%,
+  25% {
+    transform: translateX(0%);
+  }
+
+  30.625% {
+    transform: translateX(-100%);
+    visibility: visible;
+  }
+
+  30.7%,
+  100% {
+    transform: translateX(100%);
+    visibility: hidden;
+  }
+}
+
+@keyframes ea-carousel-out {
+  from {
+    transform: translateX(0%);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes ea-caption {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  5.625%,
+  25% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  26.5%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ea-caption-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* The letter's 60s loop; 1s = 1.6667% */
+@keyframes ea-sheet {
+  0% {
+    visibility: visible;
+    opacity: 0;
+    transform: translateY(28px) rotate(-1.4deg);
+  }
+
+  1.1667%,
+  14.6667% {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(-1.4deg);
+  }
+
+  15.6667% {
+    visibility: visible;
+    opacity: 0;
+    transform: translateY(40px) scale(0.94) rotate(-1.4deg);
+  }
+
+  15.7%,
+  100% {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@keyframes ea-stamp {
+  0%,
+  11.5% {
+    opacity: 0.35;
+    background-color: transparent;
+    color: var(--accent);
+    transform: rotate(12deg);
+  }
+
+  12%,
+  13.3333% {
+    opacity: 1;
+    background-color: transparent;
+    color: var(--accent);
+    transform: rotate(12deg);
+  }
+
+  14%,
+  100% {
+    opacity: 1;
+    background-color: var(--accent);
+    color: var(--page);
+    transform: rotate(0deg) scale(0.86);
+  }
+}
+
+@keyframes ea-envelope-view {
+  0%,
+  15.65% {
+    visibility: hidden;
+    opacity: 0;
+    transform: none;
+  }
+
+  15.6667% {
+    visibility: visible;
+    opacity: 0;
+    transform: none;
+  }
+
+  16.3333%,
+  24% {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.35, 1);
+  }
+
+  25% {
+    visibility: visible;
+    opacity: 0;
+    transform: translateX(70%) rotate(8deg);
+  }
+
+  25.05%,
+  100% {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@keyframes ea-env-letter {
+  0%,
+  16% {
+    transform: translateY(-78%);
+  }
+
+  17.6667%,
+  100% {
+    transform: translateY(6%);
+  }
+}
+
+@keyframes ea-env-flap {
+  0%,
+  17.6667% {
+    opacity: 0;
+    transform: rotateX(180deg);
+  }
+
+  19.1667%,
+  100% {
+    opacity: 1;
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes ea-env-seal {
+  0%,
+  19.3333% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+
+  20.1667%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ea-env-postmark {
+  0%,
+  20.1667% {
+    opacity: 0;
+    transform: scale(1.7) rotate(-34deg);
+  }
+
+  21%,
+  100% {
+    opacity: 0.88;
+    transform: scale(1) rotate(-12deg);
+  }
+}
+
+/* A character, from the moment it is typed until its sheet has gone */
+@keyframes ea-char {
+  0% {
+    visibility: visible;
+  }
+
+  15.6% {
+    visibility: hidden;
+  }
+}
+
+/* The caret rests on a character for one keystroke (0.085s) */
+@keyframes ea-caret-step {
+  0% {
+    visibility: visible;
+  }
+
+  0.1416% {
+    visibility: hidden;
+  }
+}
+
+/* After the last character it waits, blinking, until the stamp presses */
+@keyframes ea-caret-last {
+  0% {
+    visibility: visible;
+  }
+
+  3.5% {
+    visibility: hidden;
+  }
+}
+
+@keyframes ea-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Reduced motion: the first book and the first letter simply rest, written.
+   ------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ea-book-slot:not(:first-child),
+  .ea-letter:not(:first-child),
+  .ea-letter-envelope-view {
+    display: none;
+  }
+
+  .ea-nav-status-dot::after {
+    animation: none;
+  }
+
+  .ea-book-3d,
+  .ea-book-cover,
+  .ea-book-shadow,
+  .ea-roll > span,
+  .ea-cta,
+  .ea-cta::before,
+  .ea-cta-arrow {
+    transition: none;
+  }
+}
